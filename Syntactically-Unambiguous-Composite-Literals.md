@@ -36,7 +36,7 @@ Now we can add conversions from unnamed composite types, which we planned on add
 
 2) An unnamed union type can be converted to another type whose base type has a superset of the cases. Every case in the source type has an eq() case in the target type (same name and type, but in this case order does not matter).
 
-	This works for two reasons: 1) the address of the union value (if any) is never exposed, and 2) we can statically map between the tag values at compile time, and since the target type is a superset of the source, we know that it's union value memory is at least as large as the source, so we can copy the memory over. Finally, since the address of a union value is never exposed (it can't be for safety reasons), the copy is never observable.
+	This works because we can statically map between the tag values at compile time, and since the target type is a superset of the source, we know that its union value memory is at least as large as the source; we can copy the memory over. Since the address of a union value is never exposed (it can't be for safety reasons), the copy is never observable.
 
 3) An unnamed array type can be converted to another type whose base type is an eq() array type (same element type).
 
