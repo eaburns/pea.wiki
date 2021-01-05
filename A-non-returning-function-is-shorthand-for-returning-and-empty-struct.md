@@ -73,7 +73,7 @@ This would not fix the problem. It would be the exact same error we see today.
 * `int : (x ?a {1} ?b {2})` is OK because the return version will match.
 * `var v _ := x ?a {1} ?b {2}` will fail, because both versions can match even though the no-return version would ultimately be invalid
 
-# Option 6: make nil return mean [.]-type return, just 1 ?a?b, and top-level expect is [.], all types convertible to [.].
+# Option 6: make nil return mean [.]-type return, just 1 ?a?b, and top-level expect is [.], all types convertible to [.] — broken.
 
 This is similar to pea_old. _Everything_ has a return. But if it is not specified, then it is [.] — the empty struct.
 
@@ -89,3 +89,9 @@ A top-level expression _expects_ [.], but doesn't type-check to match it. This f
 * `int : (x ?a {1} ?b {2})` is OK because R is int
 * `var v _ := x ?a {1} ?b {2}` is OK, because R is int; v infers int
 * `var v _ := x ?a {1} ?b {"hello"}` gives the correct error that "hello" is not a int
+
+This doesn't work. If top-level expressions have a non-nil expect, then unification if top-level calls with type variables for their return will always unify incorrectly to `[.]`.
+```
+   a := 1
+```
+with an expected return of `[.]`, will unify to `:=(&[.], [.])[.]`, which would be very inconvenient.
