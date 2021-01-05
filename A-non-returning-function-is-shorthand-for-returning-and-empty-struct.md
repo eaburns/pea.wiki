@@ -97,3 +97,46 @@ If top-level expressions have a non-nil expect, then unification of top-level ca
    a := 1
 ```
 with an expected return of `[.]`, will unify to `:=(&[.], [.])[.]`, which would be very inconvenient.
+
+# Option 7: ?a?b always returns a T
+
+This means that `x ?a {1} ?b {"foo"}` won't compile (`int` != `string`). Somewhere a conversation must be added to tell the compiler to infer a `[.]` return.
+
+This makes the full enumerated switch different than partial, in that it returns, but partial does not.
+
+Since `if:then:else` will almost always be used with a `[.]` return, it should just have no return, so this case isn't ambiguous.
+
+# Option 8: ?a?b always returns [.]
+
+This means there is no built-in returning switch.
+
+This makes the full enumerated switch consistent with partial, in that none of them return.
+
+However this breaks a useful idiom of returning the result of a switch. This is useful for the last expression in a block:
+```
+    {x ?true {5} ?false {6}}
+```
+becomes
+```
+    {
+        a := 0,
+        x ?true {a := 5} ?false {a := 6},
+        a
+    }
+```
+
+and to remove `panic: "impossible"` for cases where the compiler thinks a return is missing:
+```
+    func foo()int {
+        return: x ?true {5} ?false {6}
+    }
+```
+becomes
+```
+    func foo()int {
+        x
+        ?true {return: 5}
+        ?false {return: 6},
+        panic: "impossible"
+    }
+```
