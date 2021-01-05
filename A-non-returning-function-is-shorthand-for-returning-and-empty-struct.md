@@ -1,3 +1,6 @@
+_This needs more work. The conclusion that Option 6 works is wrong, because we cannot have an expected type for top-level expressions or it breaks unification for calls to any function with a type variable return._
+
+
 All of these should work:
 ```
     x ?a {} ?b {}
