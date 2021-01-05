@@ -90,7 +90,9 @@ A top-level expression _expects_ [.], but doesn't type-check to match it. This f
 * `var v _ := x ?a {1} ?b {2}` is OK, because R is int; v infers int
 * `var v _ := x ?a {1} ?b {"hello"}` gives the correct error that "hello" is not a int
 
-This doesn't work. If top-level expressions have a non-nil expect, then unification if top-level calls with type variables for their return will always unify incorrectly to `[.]`.
+## This doesn't work.
+
+If top-level expressions have a non-nil expect, then unification of top-level calls with type variables for their return will always unify incorrectly to `[.]`.
 ```
    a := 1
 ```
