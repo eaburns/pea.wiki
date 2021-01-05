@@ -140,3 +140,5 @@ becomes
         panic: "impossible"
     }
 ```
+
+(Note, this assumes missing return checking is simpler: last expression is a return. The missing return error could instead be detected during control flow analysis, but no other errors need to wait for control flow time. I'd prefer avoid this one.)
