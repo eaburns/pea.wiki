@@ -1,6 +1,3 @@
-_This needs more work. The conclusion that Option 6 works is wrong, because we cannot have an expected type for top-level expressions or it breaks unification for calls to any function with a type variable return._
-
-
 All of these should work:
 ```
     x ?a {} ?b {}
@@ -21,7 +18,7 @@ This is flawed, because it does not handle all the cases:
 * `int : (x ?a {1} ?b {2})` is OK because the return version will match.
 * `var v _ := x ?a {1} ?b {2}` will fail, because both versions can match even though the no-return version would ultimately be invalid
 
-I looked at various options and settled on Option 6, which is to remove the idea of non-returning functions, and just make it a short-hand for returning an empty struct type. This handles all the above cases.
+I looked at various options and settled on Option 7, which is that exhaustive case switch functions have an `R` return type, and sometimes this will require the type of the first case be marked explicitly with a `[.]` return, for example, to handle `x ?a {1} ?b {"hello"}`.
 
 # Option 1: keep the current version
 
