@@ -1,1 +1,1 @@
-Welcome to the pea wiki!
+A collection of various notes in various states.
