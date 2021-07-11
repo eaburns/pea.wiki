@@ -3,6 +3,7 @@ https://docs.google.com/spreadsheets/d/16Zbjxw36VdXW12vHDALlqmD6tVwI3liyeXbTY5Ez
 
 Containers below, from simplest to most complex (roughly):
 
+```
 array
     .length
     .front
@@ -10,11 +11,13 @@ array
     []
     [] // slice
     for:each:
+```
 
-    built-in arrays have a constant length, index, and slice. You can iterate them. They are pretty simple, mostly intended to implement other structures.
+built-in arrays have a constant length, index, and slice. You can iterate them. They are pretty simple, mostly intended to implement other structures.
 
-    arrays are sortable, sequencable, and [uint8] is a string.
+arrays are sortable, sequencable, and [uint8] is a string.
 
+```
 vector
     .length
     .front
@@ -24,11 +27,13 @@ vector
     push_back
     pop_back
     for:each:
+```
 
-    vector is like array, but growable on one side, the "back". You can push to the back in amortized constant time, and pop from the back in constant time.
+vector is like array, but growable on one side, the "back". You can push to the back in amortized constant time, and pop from the back in constant time.
     
-    vectors are sortable, sequencable, and uint8 vector is a string.
+vectors are sortable, sequencable, and uint8 vector is a string.
 
+```
 ring_buffer
     .length
     .front
@@ -39,20 +44,24 @@ ring_buffer
     push_front
     pop_front
     for:each:
+```
 
-    ring_buffer is like vector, but you can push/pop from the front in amortized-constant and constant time respectively, however you cannot slice it and the overhead is slightly more (two additional ints of memory, and a tiny bit extra CPU of book-keeping).
+ring_buffer is like vector, but you can push/pop from the front in amortized-constant and constant time respectively, however you cannot slice it and the overhead is slightly more (two additional ints of memory, and a tiny bit extra CPU of book-keeping).
     
-    ring_buffers are sortable, sequencable, and uint8 ring_buffer is a string.
+ring_buffers are sortable, sequencable, and uint8 ring_buffer is a string.
 
+```
 binary_heap
     .length
     .first
     pop_first 
     insert
     for:each:
+```
 
-    binary_heap has constant length and min key element access, lg(n) push and pop
+binary_heap has constant length and min key element access, lg(n) push and pop
 
+```
 linked_list
     .length
     .front
@@ -69,18 +78,22 @@ cursor
     .prev // node option
     .next
     .value
+```
 
-    linked_list has constant length, front and back access and removal, and delete
+linked_list has constant length, front and back access and removal, and delete
 
+```
 hash_map
     .length
     find
     insert
     delete
     for:each:
+```
 
-    hash_map has amortized constant length, insert, find, and delete. Iteration is unordered.
-                    
+hash_map has amortized constant length, insert, find, and delete. Iteration is unordered.
+   
+```                 
 tree_map
     .length
     .first
@@ -91,9 +104,11 @@ tree_map
     pop_back
     delete  // deletes a node
     for:each:
+```
 
-    tree_map has constant length, lg(n) insert, find, and delete, and first and last access.
+tree_map has constant length, lg(n) insert, find, and delete, and first and last access.
 
+```
 // index sequence is
 //    length,
 //    [](C, int)T
@@ -134,24 +149,26 @@ string#split(_ S, _ T) [S] : S string, T string
 string#split(_ S, _ rune) [S] : S string
 string#split(_ S, _ (rune){bool}) [S] : S string
 string#replace(_ S, _ T, _ U, _ int) string : S string, T string, U string
-
+```
 
 
 What do the function look like?
 Convention:
+```
     x .foo --- trivial accessor
     x[y]  --- index, can be assigned to
     foo(x, y) --- non-trivial or non-unary accessor
     foo(x) --- mutator that returns a value
     foo: x --- unary mutator, no ret val
     x foo: y bar: z --- n>1-ary mutator, no ret val
+```
 
 Consider:
-    could use index-like operator for map lookup: map[key].
-    but it wouldn't be assignable to, so maybe find(map, key) is best.
+    * could use index-like operator for map lookup: map[key], but it wouldn't be assignable to, so maybe find(map, key) is best.
 
 Examples:
 
+```
 vector
     x.length
     x.back
@@ -208,3 +225,4 @@ tree_map
     pop_back(x)
     x set: 5 to: 6
     x delete: 5
+```
