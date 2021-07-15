@@ -17,16 +17,17 @@ In this case, capital Importing is particularly problemtic. Since durations curr
 Typically * with int64 as the first operator has only one possible function: the built-in * function, `func *(_ int64, _ int64)int64`. This means if we write `(int64 :: 5) * 6`, the only valid overload after the first argument is checked is one where the second argument is int64. We will then use int64 as the want-type when checking `6`, and we will infer it to be an int64, not the otherwise default, int.
 
 Now, if we capital Import time, however, there are 2 * functions that begin with int64:
+
 	func *(_ int64, _ int64)int64 // built-in
 	func *(_ int64, _ duration)duration{ /* ... */} // capital Imported from time.
 
-If we write `(int64 :: 5) * 6`, we cannot infer the type of `6`, since there are two possible overloads and they disagree on the argument type. We will fall-back no the default and infer it no be an int. The call will fail, since there is no `func *(_ int64, _ int)` function.
+If we write `(int64 :: 5) * 6`, we cannot infer the type of `6`, since there are two possible overloads and they disagree on the argument type. We will fall-back no the default and infer it to be an int. The call will fail, since there is no `func *(_ int64, _ int)` function.
 
 # Argument dependent lookup
 
 Argument dependent lookup will add functions to the overload resolution candidate set based on the types of the argument values. It would work as follows:
 
-	After checking a call argument, if it's type is not from the current module and is not from a module that is capital Imported into the current scope, then add all appropriately named functions from the argument type's module to the candidate set, eliminating any where the arguments checked thus-far cannot be implicitly converted to the function's paramater type.
+> After checking a call argument, if it's type is not from the current module and is not from a module that is capital Imported into the current scope, then add all appropriately named functions from the argument type's module to the candidate set, eliminating any where the arguments checked thus-far cannot be implicitly converted to the function's paramater type.
 
 With this, one can use the time module by lower-case importing it. Then we have:
 
