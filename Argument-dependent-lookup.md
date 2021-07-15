@@ -21,7 +21,7 @@ Now, if we capital Import time, however, there are 2 * functions that begin with
 	func *(_ int64, _ int64)int64 // built-in
 	func *(_ int64, _ duration)duration{ /* ... */} // capital Imported from time.
 
-If we write `(int64 :: 5) * 6`, we cannot infer the type of `6`, since there are two possible overloads and they disagree on the argument type. We will fall-back no the default and infer it to be an int. The call will fail, since there is no `func *(_ int64, _ int)` function.
+If we write `(int64 :: 5) * 6`, we cannot infer the type of `6`, since there are two possible overloads and they disagree on the argument type. We will fall-back to the default and infer it to be an int. The call will fail, since there is no `func *(_ int64, _ int)` function.
 
 # Argument dependent lookup
 
