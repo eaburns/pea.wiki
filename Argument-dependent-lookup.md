@@ -33,7 +33,7 @@ With this, one can use the time module by lower-case importing it. Reconsider:
 
 	(int64 :: 5) * 6
 
-This works as expected. After checking the first argument, type int64, there is only one candidate, the built-in `func *(_ int64, _ int64)int64` function. We will then infer the type of `6` to be to be int64.
+This works as expected. After checking the first argument, type int64, there is only one candidate, the built-in `func *(_ int64, _ int64)int64` function. The * function from the time package is never considered, because the time package is not capital imported and not involved in any of the argument types of the call. We will then infer the type of `6` to be to be int64.
 
 This also works:
 
