@@ -29,7 +29,7 @@ Argument dependent lookup will add functions to the overload resolution candidat
 
 > After checking a call argument, if it's type is not from the current module and is not from a module that is capital Imported into the current scope, then add all appropriately named functions from the argument type's module to the candidate set, eliminating any where the arguments checked thus-far cannot be implicitly converted to the function's paramater type.
 
-With this, one can use the time module by lower-case importing it. Then we have:
+With this, one can use the time module by lower-case importing it. Reconsider:
 
 	(int64 :: 5) * 6
 
