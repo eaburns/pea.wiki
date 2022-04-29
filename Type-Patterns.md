@@ -87,8 +87,6 @@ The _unifying assingment_ of a type T to a pattern P is an assignment of types t
 The _unification_ of a type T with pattern P is a type, such that:
 * if P's type is a literal type, it is the unification of the literal representation of T with P; or
 * if T is a literal type, it is the unification of T with the pattern P with its type replaced by its literal representation; or
-// This case is written in the code, but I think it's handled by the default case.
-// * if T is a reference literal type &U and P's type is a reference literal type &Q, it is P's type substituted with the unifying assingment of U to pattern Q; or
 * if T is a reference type &U, it is P's type substituted with the unifying assingnment of U to P; or
 * if P's type is a reference type &Q, it is P's type substituted with the unifying assingnment of T to Q; or
 * it is P's type substituted with the unifying assingment of T to P
@@ -151,34 +149,36 @@ Informally, _the most specific, simple common type pattern_ of type patterns A a
 
 More formally, let's consider a few definitions.
 
-A _common type pattern_ C of type patterns A and B is a type pattern such that there is both an assignment of types to C's parameters such that substituting C with the assignment is equivalent to A, and an assingment of types to C's parameters such that substituting C with the assingment is equivalent to B.
+A _common type pattern_ C of type patterns A and B is a type pattern such that there is both an assignment of types to C's parameters such that substituting C with the assignment is equivalent to A, and an assignment of types to C's parameters such that substituting C with the assignment is equivalent to B.
 
-A _simple common type pattern_ of A and B is a common type pattern of A and B that only adds uniquely referenced type parameters — every type parameter not corresponding to one from A or B has only a single referring type variable in the type common pattern's type.
+A _simple common type pattern_ of A and B is a common type pattern of A and B that only has uniquely referenced type parameters — every type parameter has only a single referring type variable in the common pattern's type.
 
-The _most specific simple common pattern_ of A and B is that with the fewest possible number of type parameters and all bound type variables appearing only in the deepest necessary places.
+The _most specific simple common pattern_ of A and B is that with all bound type variables appearing only in the deepest necessary places.
 
-_Note: there is the possibility of a most specific non-simple common pattern; tt would be more expressive, but it would likely be very difficult to compute, so we stick to simple for the time being._
+_Note: there is the possibility of a most specific non-simple common pattern; it would be more expressive, but it would likely be very difficult to compute, so we stick to simple for the time being._
 
 Theorem:
 The most specific simple common pattern of A and B is unique.
+
 Proof:
-Suppose there are two, non-equivalent most specific common patterns of A and B: C1 and C2.
+Suppose there are two, non-equivalent, most specific common patterns of A and B: C1 and C2.
 There must be a first place in which they differ by an in-order traversal.
 Let's call the differing sub-tree type in C1 D1, and in C2 D2.
+
 D1 and D2 must not be the same type, since they are a difference.
 
-Neither D1 nor D2 is a type variable.
-Suppose D1 is a type variable (the equivalent if we pick D2 instead),
-then D2 must not be a type variable, since they differ.
-If the type D2 does not contain any type variables, D1 is not a necessary type variable; it could have been replaced by D2 instead, which contains no type variables. This contradicts that C1 only contains necessary type variables.
-If the type D2 does contain a type variable, then D1 could be replaced with D2 to move the type variable deeper. This contradicts that C1's type variables are as deep as possible.
+Neither D1 nor D2 is a bound type variable.
+Suppose D1 is a bound type variable (the equivalent if we pick D2 instead),
+then D2 must not be a bound type variable, since they differ.
+If the type D2 does not contain any bound type variables, D1 is not a necessary, bound type variable; it could have been replaced by D2 instead, which contains no bound type variables. This contradicts that C1 only contains necessary, bound type variables.
+If the type D2 does contain a bound type variable, then D1 could be replaced with D2 to move the bound type variable deeper. This contradicts that C1's bound type variables are as deep as possible.
 Either way it's a contradiction.
 
 So D1 and D2 must be types.
 Since they are types, all substitutions of bound type variables in C1 differ from all possible substitutions of bound type variables in C2, because they at least differ at this, non-variable type.
 Since C1 is an most specific common pattern of A and B, it must be a common pattern of A and B.
-This means there is an assingment of bound type variables in C1 that gives a type equivalent to A.
-But then there must not be any assingment of bound type variables in C2 that gives A.
+This means there is an assignment of bound type variables in C1 that gives a type equivalent to A.
+But then there must not be any assignment of bound type variables in C2 that gives A.
 This contradicts C2 being an most specific common pattern (and thus common pattern) of A and B.
 ☐
 
@@ -186,7 +186,7 @@ Here's a procedure for finding it:
 For type patterns A and B, common0(A, B) is the type pattern such that,
 
 * if A is an unbound type variable and B is an unbound type variable with the same definition,
-	common0(A, B) is a type pattern with type A (or equavalently B) and no type parameters.
+	common0(A, B) is a type pattern with type A (or equivalently B) and no type parameters.
 
 * if A is a named type with type arguments (A1, …, AN)
 	and B is a named type type arguments (B1, …, BN)
